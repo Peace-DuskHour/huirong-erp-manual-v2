@@ -1,0 +1,1262 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>慧镕科技 - 金蝶云星空ERP操作手册</title>
+<style>
+:root {
+  --m-bg: #F5F8FC;
+  --m-card: #FFFFFF;
+  --m-primary: #1A6DC8;
+  --m-primary-dark: #0D4E8C;
+  --m-accent: #E8913A;
+  --m-text: #2C3E50;
+  --m-text-light: #6B7B8D;
+  --m-border: #D4E3F0;
+  --m-hover: #EBF4FC;
+  --m-sidebar: #FAFBFD;
+  --m-tag-bg: #E3EEF8;
+  --m-success: #27AE60;
+  --m-warning: #E67E22;
+  --m-info: #3498DB;
+  --m-danger: #E74C3C;
+  --pro-color: #8B6914;
+  --pro-bg: #FDF6E3;
+  --pur-color: #1A6DC8;
+  --pur-bg: #EBF4FC;
+  --sal-color: #27AE60;
+  --sal-bg: #E8F8F0;
+  --cost-color: #8E44AD;
+  --cost-bg: #F5EEF8;
+  --int-color: #16A085;
+  --int-bg: #E8F6F4;
+  --shadow-sm: 0 1px 3px rgba(26,109,200,0.06);
+  --shadow-md: 0 4px 12px rgba(26,109,200,0.08);
+  --shadow-lg: 0 8px 24px rgba(26,109,200,0.12);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --transition: all 0.3s ease;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+  background: var(--m-bg);
+  color: var(--m-text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* ===== 顶部搜索栏 ===== */
+.top-search-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 56px;
+  background: var(--m-card);
+  border-bottom: 1px solid var(--m-border);
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  z-index: 100;
+  box-shadow: var(--shadow-sm);
+}
+
+.top-search-bar .logo {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-right: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top-search-bar .logo-icon {
+  width: 32px;
+  height: 32px;
+  background: linear-gradient(135deg, var(--m-primary) 0%, var(--m-primary-dark) 100%);
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 16px;
+}
+
+.top-search-box {
+  position: relative;
+  flex: 1;
+  max-width: 400px;
+}
+
+.top-search-box input {
+  width: 100%;
+  height: 38px;
+  border: 1px solid var(--m-border);
+  border-radius: 19px;
+  padding: 0 16px 0 42px;
+  font-size: 14px;
+  background: var(--m-bg);
+  color: var(--m-text);
+  outline: none;
+  transition: var(--transition);
+}
+
+.top-search-box input:focus {
+  border-color: var(--m-primary);
+  background: white;
+  box-shadow: 0 0 0 3px rgba(26,109,200,0.1);
+}
+
+.top-search-box::before {
+  content: '🔍';
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 14px;
+  opacity: 0.5;
+}
+
+/* ===== 搜索结果 ===== */
+.search-results {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  max-height: 480px;
+  background: var(--m-card);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 40px rgba(26,109,200,0.18);
+  border: 1px solid var(--m-border);
+  overflow-y: auto;
+  z-index: 200;
+}
+
+.search-results.active { display: block; }
+
+.search-results-header {
+  padding: 12px 16px;
+  font-size: 12px;
+  color: var(--m-text-light);
+  border-bottom: 1px solid var(--m-border);
+  background: var(--m-sidebar);
+  position: sticky;
+  top: 0;
+}
+
+.search-result-item {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--m-border);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.search-result-item:last-child { border-bottom: none; }
+.search-result-item:hover { background: var(--m-hover); }
+
+.search-result-item .sr-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-bottom: 6px;
+}
+
+.search-result-item .sr-path {
+  font-size: 12px;
+  color: var(--m-text-light);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.search-result-item .sr-path .sr-module {
+  background: var(--m-tag-bg);
+  color: var(--m-primary);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.search-result-item .sr-path .sr-type {
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.search-result-item .sr-path .sr-type.doc { background: #E8F8F0; color: #1E8449; }
+.search-result-item .sr-path .sr-type.step { background: #FFF3E0; color: #E65100; }
+
+.search-result-item .sr-snippet {
+  font-size: 12px;
+  color: var(--m-text);
+  line-height: 1.6;
+  background: var(--m-sidebar);
+  padding: 10px 12px;
+  border-radius: 6px;
+}
+
+.search-result-item .sr-snippet mark {
+  background: #FFF9C4;
+  color: #F57F17;
+  padding: 0 2px;
+  border-radius: 2px;
+  font-weight: 600;
+}
+
+.search-no-result {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--m-text-light);
+}
+
+.search-no-result .icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+  opacity: 0.4;
+}
+
+/* ===== 主页容器 ===== */
+.main-container {
+  margin-top: 56px;
+  min-height: calc(100vh - 56px);
+}
+
+/* ===== 落地页 ===== */
+#landing {
+  min-height: calc(100vh - 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #F5F8FC 0%, #EBF4FC 50%, #F0F6FC 100%);
+}
+
+.landing-header {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+.landing-header .company {
+  font-size: 14px;
+  color: var(--m-text-light);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+.landing-header h1 {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-bottom: 8px;
+}
+
+.landing-header .subtitle {
+  font-size: 16px;
+  color: var(--m-text-light);
+}
+
+.landing-header .divider {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, var(--m-primary), var(--m-accent));
+  margin: 20px auto;
+  border-radius: 2px;
+}
+
+.landing-meta {
+  background: var(--m-card);
+  border-radius: var(--radius);
+  padding: 24px 40px;
+  margin-bottom: 40px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--m-border);
+  display: flex;
+  gap: 50px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.landing-meta .meta-item { text-align: center; }
+.landing-meta .meta-value { font-size: 28px; font-weight: 600; color: var(--m-primary); }
+.landing-meta .meta-label { font-size: 12px; color: var(--m-text-light); margin-top: 4px; }
+
+.role-cards {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  justify-content: center;
+  max-width: 1200px;
+}
+
+.role-card {
+  background: var(--m-card);
+  border-radius: var(--radius);
+  padding: 32px 28px;
+  width: 260px;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--m-border);
+  position: relative;
+  overflow: hidden;
+}
+
+.role-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+}
+
+.role-card:nth-child(1)::before { background: var(--m-success); }
+.role-card:nth-child(2)::before { background: var(--pur-color); }
+.role-card:nth-child(3)::before { background: var(--m-accent); }
+
+.role-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+  border-color: var(--m-primary);
+}
+
+.role-card .role-icon {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 16px;
+  font-size: 28px;
+}
+
+.role-card:nth-child(1) .role-icon { background: #E8F8F0; }
+.role-card:nth-child(2) .role-icon { background: #EBF4FC; }
+.role-card:nth-child(3) .role-icon { background: #FDF6E3; }
+
+.role-card h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+.role-card p { font-size: 13px; color: var(--m-text-light); line-height: 1.5; }
+.role-card .doc-count { margin-top: 14px; font-size: 13px; color: var(--m-primary); font-weight: 500; }
+
+/* ===== 内容页 ===== */
+#content-page {
+  display: none;
+  padding: 32px 40px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+#content-page.active { display: block; }
+
+.content-header {
+  margin-bottom: 28px;
+}
+
+.content-header h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.content-header .desc {
+  font-size: 15px;
+  color: var(--m-text-light);
+}
+
+.content-header .meta {
+  display: flex;
+  gap: 20px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--m-text-light);
+}
+
+/* ===== 单据卡片 ===== */
+.doc-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+
+.doc-card {
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition: var(--transition);
+  position: relative;
+}
+
+.doc-card:hover {
+  border-color: var(--m-primary);
+  box-shadow: var(--shadow-md);
+}
+
+.doc-card::before {
+  content: attr(data-id);
+  position: absolute;
+  top: -8px; left: 16px;
+  background: var(--m-primary);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.doc-card h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--m-text);
+  margin: 4px 0 6px;
+}
+
+.doc-card p {
+  font-size: 12px;
+  color: var(--m-text-light);
+  line-height: 1.5;
+}
+
+.doc-card .flow-chain {
+  margin-top: 10px;
+  font-size: 11px;
+  color: var(--m-primary);
+  font-weight: 500;
+}
+
+/* ===== 单据详情页 ===== */
+#doc-page {
+  display: none;
+  padding: 32px 40px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+#doc-page.active { display: block; }
+
+.doc-page-header {
+  margin-bottom: 28px;
+  padding-bottom: 16px;
+  border-bottom: 2px solid var(--m-border);
+}
+
+.doc-page-header h2 {
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.doc-page-header .desc { font-size: 15px; color: var(--m-text-light); margin-bottom: 8px; }
+.doc-page-header .meta { font-size: 13px; color: var(--m-text-light); }
+
+/* ===== 内容卡片 ===== */
+.content-card {
+  background: var(--m-card);
+  border-radius: var(--radius);
+  padding: 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--m-border);
+}
+
+.content-card h3 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--m-text);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ===== 路径 ===== */
+.path-box {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 16px;
+  background: var(--m-sidebar);
+  border-radius: var(--radius-sm);
+  margin: 12px 0;
+}
+
+.path-module {
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  padding: 4px 10px;
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--m-primary-dark);
+}
+
+.path-arrow { color: var(--m-primary); font-weight: bold; }
+
+/* ===== 步骤 ===== */
+.step {
+  background: var(--m-sidebar);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  margin: 16px 0;
+  border: 1px solid var(--m-border);
+}
+
+.step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--m-primary-dark);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.step-title .step-num {
+  width: 24px; height: 24px;
+  background: var(--m-primary);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.step-desc {
+  font-size: 13px;
+  color: var(--m-text);
+  line-height: 1.7;
+  margin-bottom: 12px;
+}
+
+.step-guidance {
+  background: linear-gradient(135deg, #FFF9E6 0%, #FFF5D6 100%);
+  border-left: 3px solid var(--m-accent);
+  border-radius: 6px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: #5D4A1F;
+  line-height: 1.8;
+}
+
+.step-screenshot {
+  margin-top: 12px;
+  border: 2px dashed var(--m-border);
+  border-radius: var(--radius-sm);
+  padding: 24px;
+  text-align: center;
+  background: linear-gradient(135deg, #FAFBFD 0%, #F5F8FC 100%);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.step-screenshot:hover {
+  border-color: var(--m-primary);
+  background: linear-gradient(135deg, #EBF4FC 0%, #E3EEF8 100%);
+}
+
+.step-screenshot .icon { font-size: 28px; margin-bottom: 8px; opacity: 0.5; }
+.step-screenshot .label { font-size: 13px; color: var(--m-text-light); }
+.step-screenshot .hint { font-size: 11px; color: var(--m-primary); margin-top: 4px; }
+
+/* ===== 规则 ===== */
+.info-box {
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  margin: 10px 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.info-box.rule { background: var(--m-tag-bg); color: var(--m-primary-dark); border-left: 3px solid var(--m-primary); }
+.info-box .icon { font-size: 16px; flex-shrink: 0; }
+.info-box ul { margin: 0; padding-left: 20px; }
+.info-box li { margin: 4px 0; }
+
+/* ===== 流程图 ===== */
+.screenshot-placeholder {
+  border: 2px dashed var(--m-border);
+  border-radius: var(--radius-sm);
+  padding: 40px;
+  text-align: center;
+  background: linear-gradient(135deg, #FAFBFD 0%, #F5F8FC 100%);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.screenshot-placeholder:hover {
+  border-color: var(--m-primary);
+  background: linear-gradient(135deg, #EBF4FC 0%, #E3EEF8 100%);
+}
+
+.screenshot-placeholder .icon { font-size: 40px; margin-bottom: 12px; opacity: 0.5; }
+.screenshot-placeholder .label { font-size: 14px; color: var(--m-text-light); margin-bottom: 8px; }
+.screenshot-placeholder .hint { font-size: 12px; color: var(--m-primary); }
+.screenshot-placeholder .figure-title { color: #C0392B; font-size: 12px; font-weight: bold; margin-bottom: 10px; }
+
+/* ===== 分页 ===== */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid var(--m-border);
+}
+
+.pager-btn {
+  padding: 10px 20px;
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  color: var(--m-text);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pager-btn:hover {
+  background: var(--m-hover);
+  border-color: var(--m-primary);
+  color: var(--m-primary);
+}
+
+/* ===== 图片弹窗 ===== */
+.modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.85);
+  z-index: 1000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.modal.show { display: flex; }
+.modal img { max-width: 95%; max-height: 95%; border-radius: 8px; }
+.modal-close {
+  position: absolute;
+  top: 20px; right: 20px;
+  color: #fff; font-size: 32px;
+  cursor: pointer; opacity: 0.8;
+}
+.modal-close:hover { opacity: 1; }
+
+/* ===== 响应式 ===== */
+@media (max-width: 768px) {
+  .main-container { margin-top: 56px; }
+  #content-page, #doc-page { padding: 20px; }
+  .doc-list { grid-template-columns: 1fr; }
+  .landing-meta { flex-direction: column; gap: 16px; }
+  .role-cards { flex-direction: column; align-items: center; }
+  .search-results { width: 95%; left: 2.5%; transform: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 顶部搜索栏 ===== -->
+<div class="top-search-bar">
+  <div class="logo">
+    <div class="logo-icon">📘</div>
+    <span>慧镕科技ERP手册</span>
+  </div>
+  <div class="top-search-box">
+    <input type="text" id="searchInput" placeholder="搜索单据名称、操作步骤..." oninput="handleSearch(this.value)" onfocus="if(this.value) handleSearch(this.value)">
+  </div>
+</div>
+
+<!-- ===== 搜索结果 ===== -->
+<div class="search-results" id="searchResults"></div>
+
+<!-- ===== 主容器 ===== -->
+<div class="main-container">
+
+  <!-- ===== 落地页 ===== -->
+  <div id="landing">
+    <div class="landing-header">
+      <div class="company">慧镕科技</div>
+      <h1>金蝶云星空ERP操作手册</h1>
+      <div class="divider"></div>
+      <div class="subtitle">最终用户操作手册 · 交互式导航版</div>
+    </div>
+
+    <div class="landing-meta">
+      <div class="meta-item"><div class="meta-value">26</div><div class="meta-label">业务单据</div></div>
+      <div class="meta-item"><div class="meta-value">5</div><div class="meta-label">业务场景</div></div>
+      <div class="meta-item"><div class="meta-value">20</div><div class="meta-label">流程图</div></div>
+      <div class="meta-item"><div class="meta-value">V2.0</div><div class="meta-label">2026年8月</div></div>
+    </div>
+
+    <div class="role-cards">
+      <div class="role-card" onclick="enterRole('all')">
+        <div class="role-icon">📋</div>
+        <h3>全部单据</h3>
+        <p>查看所有业务单据和操作步骤</p>
+        <div class="doc-count">26 张单据</div>
+      </div>
+      <div class="role-card" onclick="enterRole('operator')">
+        <div class="role-icon">👤</div>
+        <h3>操作人员</h3>
+        <p>生产计划、采购、仓库、销售、质检业务操作</p>
+        <div class="doc-count">21 张单据</div>
+      </div>
+      <div class="role-card" onclick="enterRole('finance')">
+        <div class="role-icon">💰</div>
+        <h3>财务人员</h3>
+        <p>成本核算、资产验收、关衡对接</p>
+        <div class="doc-count">9 张单据</div>
+      </div>
+      <div class="role-card" onclick="enterRole('leader')">
+        <div class="role-icon">📊</div>
+        <h3>领导层</h3>
+        <p>五大场景总览、业务规则、风险控制</p>
+        <div class="doc-count">5 大场景</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== 内容列表页 ===== -->
+  <div id="content-page">
+    <div class="content-header">
+      <h2 id="contentTitle"></h2>
+      <div class="desc" id="contentDesc"></div>
+      <div class="meta" id="contentMeta"></div>
+    </div>
+    <div class="doc-list" id="docList"></div>
+  </div>
+
+  <!-- ===== 单据详情页 ===== -->
+  <div id="doc-page">
+    <div class="doc-page-header">
+      <h2 id="docTitle"></h2>
+      <div class="desc" id="docDesc"></div>
+      <div class="meta" id="docMeta"></div>
+    </div>
+    <div id="docContent"></div>
+  </div>
+
+</div>
+
+<!-- 图片弹窗 -->
+<div class="modal" id="imageModal" onclick="closeModal()">
+  <span class="modal-close" onclick="closeModal()">×</span>
+  <img id="modalImage" src="" alt="流程图">
+</div>
+
+<script>
+// ==================== 数据 ====================
+const DATA = {
+  meta: { totalDocs: 26, totalScenes: 5 },
+  purchase: {
+    title: '采购管理', icon: '🛒', color: '#1A6DC8', bgColor: '#EBF4FC',
+    desc: '采购申请 → 采购订单 → 收料通知 → 质检/验收 → 采购入库(保税仓) → 采购退料',
+    docs: [
+      { id: 'A1', title: '采购申请单', desc: '部门发起采购需求，关联预算和供应商',
+        menuPath: ['供应链', '采购管理', '采购申请'],
+        steps: [
+          { title: '新增采购申请单', desc: '选择物料、填写数量和期望交期', guidance: '在金蝶云星空主界面，点击【供应链】→【采购管理】→【采购申请】，进入采购申请列表。点击"新增"按钮，选择请购类型（生产用料/办公用品/备件等），然后点击"添加明细"，在物料编码栏位输入或选择需要采购的物料，系统会自动带出物料名称、规格、单位等信息。填写采购数量和期望到货日期，建议备注里写明采购用途以便审批人员了解情况。' },
+          { title: '关联供应商', desc: '选择合作供应商，系统带出历史价格', guidance: '在采购申请单明细行，点击"供应商"栏位，系统弹出供应商选择框。可按供应商编码、名称或助记码快速搜索。选择合作供应商后，系统会自动带出该物料与该供应商的历史交易价格和最近一次采购单价，方便采购人员参考定价。' },
+          { title: '审批后下单', desc: '审批通过后，可下推生成采购订单', guidance: '填写完采购申请单后，点击"提交"按钮启动审批流程。审批通过后，在采购申请单列表中找到该单据，点击"下推"按钮，选择"生成采购订单"。系统会自动跳转到采购订单编辑界面，申请单上的物料、供应商、数量等信息会自动携带。' }
+        ],
+        rules: ['物料档案登记是否需质检', '预付款通过采购关联申请', '应付款通过应付单关联申请'],
+        screenshot: 'images/slide09.png'
+      },
+      { id: 'A2', title: '采购订单', desc: '与供应商签订采购合同，明确价格和交期',
+        menuPath: ['供应链', '采购管理', '采购订单'],
+        steps: [
+          { title: '新增进口采购订单', desc: '关联进口许可证，登记保税属性', guidance: '进入【供应链】→【采购管理】→【采购订单】，点击"新增"。在订单类型中选择"进口采购"，在基本信息栏录入供应商、日期等。点击"关联许可证"按钮，选择对应的进口许可证号。在物料明细中，系统默认登记保税属性。' },
+          { title: '新增普通采购订单', desc: '选择物料、数量、价格、交期', guidance: '在采购订单列表点击"新增"，类型选择"普通采购"。依次填写供应商、币别（通常为人民币）、结算方式等。点击"添加明细"，选择需要采购的物料，录入数量、含税单价、交货日期。注意检查税率是否正确。' },
+          { title: '下推服务采购订单', desc: '服务类采购直接下推收料通知', guidance: '对于服务类采购（如检测费、运输费），在采购订单中选择"服务"类型的物料。保存审核后，点击"下推"→"生成收料通知单"。服务类采购通常不需要质检环节。' }
+        ],
+        rules: ['需登记进口属性（保税/质检/海关编码）', '报关业务在关衡系统操作'],
+        screenshot: 'images/slide09.png'
+      },
+      { id: 'A3', title: '收料通知单', desc: '供应商发货后，仓管执行收料确认',
+        menuPath: ['供应链', '采购管理', '收料通知'],
+        steps: [
+          { title: '执行收料通知', desc: '核对实物与订单数量是否一致', guidance: '当供应商送货到厂时，仓管进入【供应链】→【采购管理】→【收料通知】，点击"下推"→"从采购订单选单"。选择对应的订单，系统会带出待收货的物料明细。仓管核对实物与订单数量，确认一致后在实收数量栏录入实际收到的数量。' },
+          { title: '分批验收', desc: '服务类采购支持分批验收', guidance: '如果同一订单需要分批送货，可以在收料通知单中只录入本次实际收到的数量。剩余数量可以在后续批次中再次执行收料通知。系统会自动跟踪订单的执行进度。' }
+        ],
+        rules: ['支持分批验收', '金额不能超出合同金额'],
+        screenshot: 'images/slide09.png'
+      },
+      { id: 'A4', title: '采购入库单(含保税)', desc: '验收合格后，物料入库至对应仓库',
+        menuPath: ['供应链', '采购管理', '采购入库'],
+        steps: [
+          { title: '执行采购入库', desc: '收料通知审核后下推开入库单', guidance: '来料质检合格后，仓管进入【供应链】→【采购管理】→【采购入库】，点击"下推"→"从收料通知单选单"。系统显示已审核的收料通知单，选择需要入库的单据。仓管需要选择正确的入库仓库。' },
+          { title: '保税物料入保税仓', desc: '保税物料必须入保税仓库', guidance: '保税物料入库时，在仓库选择栏位只能选择标记为"保税仓库"的仓库选项。系统会自动检查物料的保税属性与仓库类型是否匹配。入库审核后，系统会自动将入库数据同步到关衡关务系统。' }
+        ],
+        rules: ['保税物料必须入保税仓', '入库后同步关衡系统'],
+        screenshot: 'images/slide09.png'
+      },
+      { id: 'A5', title: '来料质检单', desc: '质检员对来料进行质量检验',
+        menuPath: ['质量管理', '来料检验', '来料质检单'],
+        steps: [
+          { title: '执行来料检验', desc: '根据检验标准执行质检', guidance: '质检员收到来料通知后，进入【质量管理】→【来料检验】→【来料质检单】，点击"新增"。系统会自动带出待检的收料通知单。质检员根据物料档案中维护的检验标准执行检验。' },
+          { title: '合格后入库/不合格退货', desc: '质检结果决定物料去向', guidance: '质检完成后，点击"提交"审核。系统会根据质检结果自动处理：合格数量会解锁，可以继续下推开采购入库单；不合格数量会留在冻结状态，需走采购退料流程处理。' }
+        ],
+        rules: ['物料档案登记"是否需质检"决定是否需要此环节'],
+        screenshot: 'images/slide09.png'
+      },
+      { id: 'A6', title: '资产验收单', desc: '固定资产采购的验收审批流程',
+        menuPath: ['财务会计', '固定资产', '资产验收'],
+        steps: [
+          { title: '资产采购申请', desc: '采购申请时勾选"作为资产"', guidance: '需要采购固定资产时，在发起采购申请时需勾选"作为资产"选项。在物料选择时，只能选择已在物料档案中勾选了"资产"属性的物料。' },
+          { title: '生成采购订单', desc: '走标准采购流程', guidance: '采购申请审批通过后，下推生成采购订单。固定资产采购订单需要关联资产类别，系统会根据资产类别自动确定折旧方案。' },
+          { title: '收料通知+验收审批', desc: '需经过验收审批流程', guidance: '固定资产到货后，执行收料通知。但与普通物料不同，固定资产需要额外的验收审批流程。验收单需要经过设备管理部门、财务部门会签。' },
+          { title: '资产入库', desc: '形成固定资产台账', guidance: '验收审批通过后，系统自动在【财务会计】→【固定资产】模块生成固定资产卡片。卡片信息包括资产编号、名称、原值、折旧年限等。' }
+        ],
+        rules: ['需走验收审批流程', '形成固定资产台账'],
+        screenshot: 'images/slide11.png'
+      },
+      { id: 'A7', title: '采购退料单', desc: '物料不合格或规格不符时退给供应商',
+        menuPath: ['供应链', '采购管理', '采购退料'],
+        steps: [
+          { title: '新增退料申请', desc: '基于入库单发起退料申请', guidance: '当需要退货时，进入【供应链】→【采购管理】→【采购退料】，点击"新增"。在关联入库单栏位点击"选单"，选择需要退货的采购入库单。' },
+          { title: '审批后生成退料单', desc: '审核通过后生成退料单', guidance: '退料申请单填写完成后，点击"提交"启动审批流程。审批通过后，系统自动生成采购退料单。' },
+          { title: '退料出库', desc: '仓管执行退料出库', guidance: '退料单审核后，仓管根据退料单执行出库。保税物料退料出库后，系统会自动同步数据到关衡关务系统。' }
+        ],
+        rules: ['退料单审核后同步关衡系统'],
+        screenshot: 'images/slide14.png'
+      },
+      { id: 'A8', title: '办公物资采购', desc: '行政办公类物资采购，简化流程',
+        menuPath: ['费用管理', '费用申请', '办公物资申请'],
+        steps: [
+          { title: '新增费用申请单', desc: '直接填写采购物资描述', guidance: '行政办公类物资的采购走简化流程。进入【费用管理】→【费用申请】→【办公物资申请】，点击"新增"。在申请单中直接填写需要采购的物资名称、规格（无需创建物料档案）、数量、预计金额等。办公物资采购后不入库存管理，直接费用化。' }
+        ],
+        rules: ['不用创建物料档案', '不做出入库管控'],
+        screenshot: 'images/slide13.png'
+      }
+    ]
+  },
+  production: {
+    title: '生产制造', icon: '🏭', color: '#8B6914', bgColor: '#FDF6E3',
+    desc: 'MRP运算 → 生产工单 → 移库领料 → 工序汇报 → 生产入库 → 返工/ECN/委外',
+    docs: [
+      { id: 'B1', title: 'MRP运算方案与计划订单', desc: '物料需求计划运算，自动计算采购和生产需求',
+        menuPath: ['生产制造', 'MRP计划', 'MRP运算'],
+        steps: [
+          { title: '维护MRP运算方案', desc: '设置运算参数和规则', guidance: '计划员进入【生产制造】→【MRP计划】→【MRP运算方案】，点击"新增方案"。设置运算维度、时间范围、安全库存参数等。' },
+          { title: '执行MRP运算', desc: '系统自动计算需求', guidance: '点击"执行运算"，系统根据销售订单、库存数据、BOM结构等，自动计算物料需求。运算完成后，系统会生成采购建议、生产建议等计划订单。' },
+          { title: '查看运算结果', desc: '审核采购建议和生产建议', guidance: '运算完成后，进入【MRP运算结果】查看建议列表。用户可以审核每条建议，勾选需要执行的建议。' },
+          { title: '投放为工单或采购申请', desc: '确认后生成相应单据', guidance: '审核完成后，点击"投放"按钮。采购建议可选择"生成采购申请"；生产建议可选择"生成生产工单"。' }
+        ],
+        rules: ['需维护物料提前期、完整BOM', '计划订单可投放为生产工单或采购申请'],
+        screenshot: 'images/slide04.png'
+      },
+      { id: 'B2', title: '生产工单', desc: '创建生产任务，下达生产计划',
+        menuPath: ['生产制造', '生产工单', '生产工单列表'],
+        steps: [
+          { title: '创建生产工单', desc: '选择BOM、工艺路线', guidance: '计划员或车间主管进入【生产制造】→【生产工单】→【生产工单列表】，点击"新增"。选择生产类型（量产/试产），录入计划开工日期和计划完工日期。点击"选择BOM"。' },
+          { title: '指定生产类型', desc: '试产或量产', guidance: '在工单基本信息中，需要明确选择生产类型。量产工单走标准工艺路线；试产工单可以关联试产批次号，便于单独统计试产成本。' }
+        ],
+        rules: ['需创建生产BOM和工艺路线', '拆植BOM须指定主产品与联副产品比例'],
+        screenshot: 'images/slide05.png'
+      },
+      { id: 'B3', title: '领料单(移库至车间仓)', desc: '物料从仓库移至车间仓',
+        menuPath: ['生产制造', '生产领料', '领料单'],
+        steps: [
+          { title: '执行移库类型领料单', desc: '物料从仓库移至车间仓', guidance: '车间领料员进入【生产制造】→【生产领料】→【领料单】，点击"新增"。选择领料类型为"移库"（从原材料仓转到车间仓）。点击"关联工单"。' },
+          { title: '车间按实际消耗生成领料单', desc: '按实际用量填写领料数量', guidance: '在工单执行过程中，车间按实际消耗再次生成领料单。选择领料类型为"领料"，关联工单后，录入本次实际领料的数量。' }
+        ],
+        rules: ['先将物料从仓库领至车间仓(移库)'],
+        screenshot: 'images/slide05.png'
+      },
+      { id: 'B4', title: '工序汇报单', desc: '车间执行工序，汇报工时和产量',
+        menuPath: ['生产制造', '工序管理', '工序汇报'],
+        steps: [
+          { title: '按工艺路线执行工序', desc: '按工序顺序加工', guidance: '车间班组长进入【生产制造】→【工序管理】→【工序汇报】，点击"新增"。关联需要执行工序的生产工单，系统会显示该工单的工艺路线和工序列表。' },
+          { title: '完成工序汇报', desc: '填写实际工时和产量', guidance: '在工序汇报单中，选择当前执行的工序。录入实际完成数量（合格数量）、实际用工工时（小时数）、作业人员等信息。' },
+          { title: '工序检验(可选)', desc: '检验点触发质检流程', guidance: '如果工艺路线中设置了检验点，在完成该工序汇报后，系统会自动生成工序质检单。' }
+        ],
+        rules: ['工序汇报数据是成本核算的基础数据'],
+        screenshot: 'images/slide05.png'
+      },
+      { id: 'B5', title: '生产入库单', desc: '全部工序完成后，产品入库',
+        menuPath: ['生产制造', '生产入库', '生产入库单'],
+        steps: [
+          { title: '执行生产入库单', desc: '全部工序完成后入库', guidance: '当生产工单的全部工序完成后，车间报工员进入【生产制造】→【生产入库】→【生产入库单】，点击"新增"。点击"关联工单"，选择已完成工序汇报的生产工单。确认入库数量，点击保存并提交审核。' }
+        ],
+        rules: ['成品入成品仓', '系统按批次核算成本'],
+        screenshot: 'images/slide05.png'
+      },
+      { id: 'B6', title: '返工工单', desc: '在库产品退回车间返工',
+        menuPath: ['生产制造', '生产工单', '返工工单'],
+        steps: [
+          { title: '创建返工工单', desc: '基于不合格产品创建', guidance: '品质异常的产品需要返工时，进入【生产制造】→【生产工单】→【返工工单】，点击"新增"。选择返工类型，关联产生不合格品的原生产工单。' },
+          { title: '维护返工耗材', desc: '工艺员填写耗材清单', guidance: '返工工单创建后，工艺员需要在返工工单中维护返工耗材清单。点击"编辑耗材"，录入返工过程中需要消耗的物料及用量。' },
+          { title: '返工领料', desc: '按耗材清单领料', guidance: '根据维护的耗材清单，车间执行领料操作。进入【生产领料】，选择领料类型为"返工领料"，关联返工工单。' },
+          { title: '工序汇报+返工入库', desc: '完成后重新入库', guidance: '返工完成后，执行工序汇报。返工工单审核后，执行生产入库，产成品重新入成品仓。' }
+        ],
+        rules: ['返工用料清单只含产品', '耗材由工艺员额外维护'],
+        screenshot: 'images/slide06.png'
+      },
+      { id: 'B7', title: '工程变更单(ECN)', desc: 'BOM变更需通过ECN流程审批',
+        menuPath: ['研发设计', '工程变更', 'ECN申请'],
+        steps: [
+          { title: '新增ECN申请单', desc: '填写变更内容和原因', guidance: '当产品BOM需要变更时，工程师进入【研发设计】→【工程变更】→【ECN申请】，点击"新增"。填写ECN编号、变更原因、预计生效日期。' },
+          { title: '提交审批', desc: '技术评审确认影响范围', guidance: 'ECN申请单填写完成后，提交审批。审批流程通常包括：工艺工程师→品质工程师→计划员→研发主管。' },
+          { title: '审批通过后更新BOM', desc: 'BOM变更生效', guidance: 'ECN审批全部通过后，系统会根据ECN单自动更新BOM数据。新下达的生产工单会使用新BOM。' }
+        ],
+        rules: ['BOM变更需通过ECN流程审批后才生效'],
+        screenshot: 'images/slide07.png'
+      },
+      { id: 'B8', title: '分拣/测试工单', desc: '进口原料分拣和测试加工',
+        menuPath: ['生产制造', '生产任务', '分拣测试工单'],
+        steps: [
+          { title: '基于采购入库单创建分拣工单', desc: '原料入库后创建', guidance: '进口原料统一报关入库后，需要进行分拣处理。计划员进入【生产制造】→【生产任务】→【分拣测试工单】，点击"新增"。' },
+          { title: '分拣出库', desc: '按分拣单执行出库', guidance: '分拣工单审核后，仓管执行分拣出库。进入【生产领料】，关联分拣工单，系统显示待分拣的原料信息。' },
+          { title: '分拣入库', desc: '分拣后生成不同物料入库', guidance: '分拣完成后，进入【生产入库】，选择入库类型为"分拣入库"。关联分拣工单，按实际分拣结果录入不同产出物料的数量。' },
+          { title: '成本核算', desc: '分摊制造费用', guidance: '分拣工单完成后，系统会自动归集分拣过程中的人工成本和制造费用。' }
+        ],
+        rules: ['进口原料多品种混杂，统一报关入库后再分拣', '启用批次管理'],
+        screenshot: 'images/slide03.png'
+      },
+      { id: 'B9', title: '委外工单/发料/入库', desc: '工序委外加工管理',
+        menuPath: ['生产制造', '委外管理', '委外工单'],
+        steps: [
+          { title: '创建委外工单', desc: '选择委外BOM', guidance: '某些特殊工序需要委外加工时，计划员进入【生产制造】→【委外管理】→【委外工单】，点击"新增"。选择委外类型，关联委外供应商。' },
+          { title: '下推委外采购订单', desc: '生成委外加工单', guidance: '委外工单审核后，点击"下推"→"生成委外采购订单"。系统会生成一张采购订单，类型为"委外加工"。' },
+          { title: '委外发料', desc: '原材料发至供应商', guidance: '委外采购订单审核后，需要将原材料发给供应商。进入【委外发料】，点击"新增"，关联委外采购订单。' },
+          { title: '委外入库', desc: '加工完成收货入库', guidance: '供应商加工完成送货后，进入【委外入库】，点击"新增"，关联委外采购订单。系统显示待收货信息，仓管核对来料数量。' }
+        ],
+        rules: ['需创建委外BOM和委外仓库'],
+        screenshot: 'images/slide08.png'
+      }
+    ]
+  },
+  sale: {
+    title: '销售管理', icon: '📦', color: '#27AE60', bgColor: '#E8F8F0',
+    desc: '销售订单 → 发货通知 → 销售出库 → 销售退货',
+    docs: [
+      { id: 'C1', title: '销售订单', desc: '与客户签订销售合同',
+        menuPath: ['供应链', '销售管理', '销售订单'],
+        steps: [
+          { title: '新增出口销售订单', desc: '关联出口许可证', guidance: '出口订单需要关联出口许可证。进入【供应链】→【销售管理】→【销售订单】，点击"新增"。订单类型选择"出口销售"，录入客户信息，关联对应的出口许可证号。' },
+          { title: '新增普通销售订单', desc: '选择物料、数量、价格', guidance: '国内销售订单点击"新增"，订单类型选择"普通销售"。录入客户、销售日期、交货日期等基本信息，点击"添加明细"。' }
+        ],
+        rules: ['出口订单按物料关联出口许可证'],
+        screenshot: 'images/slide15.png'
+      },
+      { id: 'C2', title: '发货通知单', desc: '确认发货计划，通知仓库备货',
+        menuPath: ['供应链', '销售管理', '发货通知'],
+        steps: [
+          { title: '执行发货通知', desc: '确认发货计划', guidance: '销售订单需要发货时，进入【供应链】→【销售管理】→【发货通知】，点击"新增"。点击"关联订单"，选择需要发货的销售订单。提交审核后，仓库人员会收到备货通知。' }
+        ],
+        rules: ['通知仓库备货出库'],
+        screenshot: 'images/slide16.png'
+      },
+      { id: 'C3', title: '销售出库单', desc: '执行出库，扣减库存',
+        menuPath: ['供应链', '销售管理', '销售出库'],
+        steps: [
+          { title: '执行销售出库', desc: '仓管执行出库操作', guidance: '仓库备好货后，仓管进入【供应链】→【销售管理】→【销售出库】，点击"新增"。点击"关联发货通知"，选择需要出库的发货通知单。' },
+          { title: '保税物料从保税仓出库', desc: '保税物料出库同步关衡', guidance: '如果销售出库的物料是保税物料，需要从保税仓库出库。出库审核后，系统会自动将出库数据同步到关衡关务系统。' }
+        ],
+        rules: ['保税物料出库后同步关衡', '扣减库存'],
+        screenshot: 'images/slide15.png'
+      },
+      { id: 'C4', title: '销售退货单', desc: '客户退货处理',
+        menuPath: ['供应链', '销售管理', '销售退货'],
+        steps: [
+          { title: '新增退货申请', desc: '基于出库单发起退货', guidance: '客户退货时，客服或销售员进入【供应链】→【销售管理】→【销售退货】，点击"新增"。点击"关联出库单"，选择需要退货的销售出库单。' },
+          { title: '审批后生成退货单', desc: '审核通过后生成', guidance: '退货申请单填写完成后，点击"提交"启动审批流程。审批通过后，系统自动生成销售退货单。' },
+          { title: '退货入库', desc: '仓管收货入库', guidance: '退货单审核后，仓管根据退货单执行入库。进入【销售出库】，类型选择"退货入库"，关联退货单。' }
+        ],
+        rules: ['出口退货报关在关衡系统操作'],
+        screenshot: 'images/slide17.png'
+      }
+    ]
+  },
+  cost: {
+    title: '成本核算', icon: '🧮', color: '#8E44AD', bgColor: '#F5EEF8',
+    desc: '费用归集 → 费用分配 → 成本计算 → 成本结转',
+    docs: [
+      { id: 'D1', title: '费用归集', desc: '制造费用归集到生产部门',
+        menuPath: ['财务会计', '成本管理', '费用归集'],
+        steps: [
+          { title: '凭证审核', desc: '确认当月所有业务凭证已审核', guidance: '成本会计在期末进行成本核算前，首先需要确认当月所有业务单据已生成凭证并审核。检查路径：【财务会计】→【总账】→【凭证处理】。' },
+          { title: '费用归集', desc: '制造费用归集到生产部门', guidance: '凭证审核完成后，进入【财务会计】→【成本管理】→【费用归集】。系统会自动从总账获取当月制造费用数据。' }
+        ],
+        rules: ['月末加权平均法', '按工序核算'],
+        screenshot: 'images/slide18.png'
+      },
+      { id: 'D2', title: '费用分配', desc: '制造费用分摊至各产品',
+        menuPath: ['财务会计', '成本管理', '费用分配'],
+        steps: [
+          { title: '设置分配比例', desc: '车间按自定义比例分摊', guidance: '费用分配前，进入【费用分配】模块，系统显示各车间的待分配费用。选择需要分配的车间，点击"设置分配比例"。' },
+          { title: '执行费用分配', desc: '车间内按产量或手工指定', guidance: '分配比例设置完成后，点击"执行分配"。系统根据设定的规则，将制造费用分配到各产品的生产成本中。' }
+        ],
+        rules: ['批次+仓库核算维度', '在产品材料按完工产量分配'],
+        screenshot: 'images/slide18.png'
+      },
+      { id: 'D3', title: '成本计算', desc: '月末成本计算',
+        menuPath: ['财务会计', '成本管理', '成本计算'],
+        steps: [
+          { title: '执行成本计算', desc: '系统自动计算产品成本', guidance: '费用归集和分配完成后，进入【成本计算】模块。系统按核算维度计算各产品的单位成本和总成本。点击"计算"。' },
+          { title: '审核计算结果', desc: '成本会计审核确认', guidance: '成本计算完成后，检查各产品的成本构成是否合理。确认无误后，点击"审核"确认成本。审核后系统会自动生成成本凭证。' }
+        ],
+        rules: ['工费不参与分摊'],
+        screenshot: 'images/slide18.png'
+      },
+      { id: 'D4', title: '成本结转', desc: '生成成本凭证，结转在制品',
+        menuPath: ['财务会计', '总账', '凭证处理'],
+        steps: [
+          { title: '生成成本凭证', desc: '成本计算后自动生成', guidance: '成本计算审核完成后，系统会自动生成成本凭证。进入【财务会计】→【总账】→【凭证处理】，查看自动生成的成本凭证。' },
+          { title: '月结处理', desc: '结账后数据固化', guidance: '所有凭证审核完成后，执行月结处理。进入【财务会计】→【总账】→【期末结账】，点击"结账"。结账后，当月的成本数据将被固化。' }
+        ],
+        rules: ['月结后成本数据不可修改'],
+        screenshot: 'images/slide18.png'
+      }
+    ]
+  },
+  integration: {
+    title: '关衡关务对接', icon: '🌐', color: '#16A085', bgColor: '#E8F6F4',
+    desc: '主数据/单据审核 → 关衡同步 → 关衡确认 → 状态锁定',
+    docs: [
+      { id: 'E1', title: '关衡数据同步', desc: '金蝶与关衡关务系统数据对接',
+        menuPath: ['系统集成', '关衡对接', '数据同步'],
+        steps: [
+          { title: '主数据审核后同步', desc: '供应商、客户、海关编码审核后自动推送', guidance: '供应商、客户等主数据在金蝶审核通过后，系统会自动将数据推送到关衡关务系统。无需人工操作，审核即同步。' },
+          { title: '保税物料单据同步', desc: '采购入库、生产领料等单据审核后同步', guidance: '涉及保税物料的业务单据审核后，系统会自动将单据信息同步到关衡关务系统。同步内容包括：物料信息、数量、仓库、批次号等。' },
+          { title: '关衡确认后状态锁定', desc: '确认后金蝶侧不可反审核或变更', guidance: '关衡关务系统收到数据后，会进行手册核销或账册核销操作。核销完成后，金蝶侧的对应单据将被锁定，无法反审核或修改。' }
+        ],
+        rules: ['同步为单向，金蝶为主，关衡为从', '审核和反审核都会触发同步', '关衡确认后金蝶侧不可反审核或变更'],
+        screenshot: 'images/slide19.png'
+      }
+    ]
+  }
+};
+
+const ROLE_DATA = {
+  all: {
+    title: '全部单据', icon: '📋', desc: '慧镕科技所有业务单据和操作流程',
+    modules: ['purchase', 'production', 'sale', 'cost', 'integration'],
+    docs: ['A1','A2','A3','A4','A5','A6','A7','A8','B1','B2','B3','B4','B5','B6','B7','B8','B9','C1','C2','C3','C4','D1','D2','D3','D4','E1']
+  },
+  operator: {
+    title: '操作人员', icon: '👤', desc: '生产计划、采购、仓库、销售、质检业务操作',
+    modules: ['production', 'purchase', 'sale'],
+    docs: ['A1','A2','A3','A4','A5','A7','A8','B1','B2','B3','B4','B5','B6','B7','B8','B9','C1','C2','C3','C4']
+  },
+  finance: {
+    title: '财务人员', icon: '💰', desc: '成本核算、资产验收、关衡对接',
+    modules: ['cost', 'purchase', 'integration'],
+    docs: ['A6','A7','D1','D2','D3','D4','E1']
+  },
+  leader: {
+    title: '领导层', icon: '📊', desc: '五大场景总览、业务规则、风险控制',
+    modules: ['purchase', 'production', 'sale', 'cost', 'integration'],
+    docs: ['A1','A2','A4','A6','B1','B2','B5','B8','C1','C3','D1','D3','E1']
+  }
+};
+
+// ==================== 搜索索引 ====================
+function buildSearchIndex() {
+  const index = [];
+  Object.keys(DATA).forEach(modId => {
+    const mod = DATA[modId];
+    mod.docs.forEach(doc => {
+      const allText = [doc.title, doc.desc, ...doc.steps.map(s => (s.title + ' ' + s.desc + ' ' + (s.guidance || ''))), ...doc.rules, ...doc.menuPath].join(' ');
+      doc.steps.forEach((step, sIdx) => {
+        index.push({ type: 'step', modId, modTitle: mod.title, docId: doc.id, docTitle: doc.title, stepIndex: sIdx, stepTitle: step.title, text: (step.guidance || step.desc) + ' ' + step.desc, allText });
+      });
+      index.push({ type: 'doc', modId, modTitle: mod.title, docId: doc.id, docTitle: doc.title, text: doc.desc + ' ' + allText, allText });
+    });
+  });
+  return index;
+}
+
+const SEARCH_INDEX = buildSearchIndex();
+
+function highlightText(text, keyword) {
+  if (!keyword) return text;
+  const regex = new RegExp('(' + keyword.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + ')', 'gi');
+  return text.replace(regex, '<mark>$1</mark>');
+}
+
+function getSnippet(text, keyword, len = 35) {
+  const idx = text.toLowerCase().indexOf(keyword.toLowerCase());
+  if (idx === -1) return text.substring(0, 50) + '...';
+  const start = Math.max(0, idx - len);
+  const end = Math.min(text.length, idx + keyword.length + len);
+  return (start > 0 ? '...' : '') + text.substring(start, end) + (end < text.length ? '...' : '');
+}
+
+function handleSearch(keyword) {
+  const resultsDiv = document.getElementById('searchResults');
+  if (!keyword || keyword.trim().length < 1) {
+    resultsDiv.classList.remove('active');
+    return;
+  }
+
+  const k = keyword.trim().toLowerCase();
+  const results = [];
+
+  SEARCH_INDEX.forEach(item => {
+    if (item.text.toLowerCase().includes(k)) {
+      results.push({
+        modId: item.modId, modTitle: item.modTitle, docId: item.docId,
+        displayTitle: item.type === 'step' ? item.stepTitle : item.docTitle,
+        matchType: item.type, snippet: getSnippet(item.text, k), keyword: k
+      });
+    }
+  });
+
+  const unique = [];
+  const seen = new Set();
+  results.forEach(r => {
+    const key = r.modId + '-' + r.docId + '-' + r.matchType;
+    if (!seen.has(key)) { seen.add(key); unique.push(r); }
+  });
+
+  if (unique.length === 0) {
+    resultsDiv.innerHTML = `<div class="search-no-result"><div class="icon">🔍</div><div>未找到与「${keyword}」相关的单据</div></div>`;
+  } else {
+    const html = unique.slice(0, 15).map(r => `
+      <div class="search-result-item" onclick="closeSearch();showDoc('${r.modId}', '${r.docId}')">
+        <div class="sr-title">${highlightText(r.displayTitle, r.keyword)}</div>
+        <div class="sr-path">
+          <span class="sr-module">${r.modTitle}</span>
+          <span class="sr-type ${r.matchType}">${r.matchType === 'step' ? '步骤匹配' : '单据匹配'}</span>
+        </div>
+        <div class="sr-snippet">${highlightText(r.snippet, r.keyword)}</div>
+      </div>
+    `).join('');
+    resultsDiv.innerHTML = `<div class="search-results-header">找到 ${unique.length} 个结果</div>${html}`;
+  }
+  resultsDiv.classList.add('active');
+}
+
+function closeSearch() {
+  document.getElementById('searchResults').classList.remove('active');
+  document.getElementById('searchInput').value = '';
+}
+
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.top-search-box') && !e.target.closest('.search-results')) {
+    closeSearch();
+  }
+});
+
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') { closeSearch(); closeModal(); }
+});
+
+// ==================== 导航 ====================
+let currentRole = null;
+
+function enterRole(roleId) {
+  currentRole = roleId;
+  const role = ROLE_DATA[roleId];
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('doc-page').classList.remove('active');
+  document.getElementById('content-page').classList.add('active');
+
+  document.getElementById('contentTitle').innerHTML = `${role.icon} ${role.title}`;
+  document.getElementById('contentDesc').textContent = role.desc;
+  document.getElementById('contentMeta').innerHTML = `<span>📄 ${role.docs.length} 张单据</span><span>🏢 ${role.modules.length} 个业务场景</span>`;
+
+  let docListHtml = '';
+  role.modules.forEach(modId => {
+    const mod = DATA[modId];
+    const modDocs = mod.docs.filter(d => role.docs.includes(d.id));
+    if (modDocs.length === 0) return;
+    modDocs.forEach(doc => {
+      docListHtml += `<div class="doc-card" data-id="${doc.id}" onclick="showDoc('${modId}', '${doc.id}')"><h4>${doc.title}</h4><p>${doc.desc}</p><div class="flow-chain">📋 ${mod.desc.split(' → ')[0]}</div></div>`;
+    });
+  });
+  document.getElementById('docList').innerHTML = docListHtml;
+  window.scrollTo(0, 0);
+}
+
+function showDoc(modId, docId) {
+  const mod = DATA[modId];
+  const doc = mod.docs.find(d => d.id === docId);
+  if (!doc) return;
+
+  document.getElementById('landing').style.display = 'none';
+  document.getElementById('content-page').classList.remove('active');
+  document.getElementById('doc-page').classList.add('active');
+
+  document.getElementById('docTitle').innerHTML = `${mod.icon} ${doc.title}`;
+  document.getElementById('docDesc').textContent = doc.desc;
+  document.getElementById('docMeta').textContent = `单据编号：${doc.id} | 来源：P${doc.screenshot.match(/slide(\d+)/)?.[1] || '?'}`;
+
+  const pathHtml = doc.menuPath.map(p => `<span class="path-module">${p}</span>`).join('<span class="path-arrow">→</span>');
+  const stepsHtml = doc.steps.map((step, i) => `
+    <div class="step">
+      <div class="step-title"><span class="step-num">${i + 1}</span>${step.title}</div>
+      <div class="step-desc">${step.desc}</div>
+      ${step.guidance ? `<div class="step-guidance">💡 ${step.guidance}</div>` : ''}
+      <div class="step-screenshot" onclick="showImage('${doc.screenshot}', '${step.title}')">
+        <div class="icon">🖼️</div>
+        <div class="label">点击查看「${step.title}」操作截图</div>
+        <div class="hint">请在此处插入金蝶系统截图</div>
+      </div>
+    </div>
+  `).join('');
+
+  const rulesHtml = doc.rules.map(r => `<li>${r}</li>`).join('');
+  const docIndex = mod.docs.findIndex(d => d.id === docId);
+  const prevDoc = docIndex > 0 ? mod.docs[docIndex - 1] : null;
+  const nextDoc = docIndex < mod.docs.length - 1 ? mod.docs[docIndex + 1] : null;
+
+  document.getElementById('docContent').innerHTML = `
+    <div class="content-card"><h3>🗺️ 操作路径</h3><div class="path-box">${pathHtml}</div></div>
+    <div class="content-card"><h3>📝 操作步骤</h3>${stepsHtml}</div>
+    <div class="content-card"><h3>📋 业务规则</h3><div class="info-box rule"><span class="icon">⚠️</span><ul>${rulesHtml}</ul></div></div>
+    <div class="content-card"><h3>📊 业务流程图</h3><div class="screenshot-placeholder" onclick="showImage('${doc.screenshot}', '${doc.title}')"><div class="figure-title">【图 ${doc.id} ${doc.title}流程图】</div><div class="icon">📋</div><div class="label">点击查看完整流程图</div><div class="hint">来源：慧镕科技业务流程方案PPT</div></div></div>
+    <div class="pager">
+      ${prevDoc ? `<button class="pager-btn" onclick="showDoc('${modId}', '${prevDoc.id}')">← ${prevDoc.title}</button>` : '<div></div>'}
+      ${nextDoc ? `<button class="pager-btn" onclick="showDoc('${modId}', '${nextDoc.id}')">${nextDoc.title} →</button>` : '<div></div>'}
+    </div>
+    <div style="text-align:center;margin-top:24px;"><button class="pager-btn" onclick="backToList()">← 返回${currentRole ? ROLE_DATA[currentRole].title : '列表'}</button></div>
+  `;
+  window.scrollTo(0, 0);
+}
+
+function backToList() {
+  document.getElementById('doc-page').classList.remove('active');
+  document.getElementById('content-page').classList.add('active');
+}
+
+function showImage(src, title) {
+  const modal = document.getElementById('imageModal');
+  document.getElementById('modalImage').src = src;
+  document.getElementById('modalImage').alt = title;
+  modal.classList.add('show');
+}
+
+function closeModal() {
+  document.getElementById('imageModal').classList.remove('show');
+}
+</script>
+</body>
+</html>
